@@ -12,10 +12,13 @@ import androidx.navigation.compose.composable
 import com.mukund.bookcompanion.core.Constants.Companion.BACKUP_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.BOOK_ID
 import com.mukund.bookcompanion.core.Constants.Companion.BOOKS_SCREEN
+import com.mukund.bookcompanion.core.Constants.Companion.EDITOR_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.LIBRARIES_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.OVERVIEW_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.SETTINGS_SCREEN
 import com.mukund.bookcompanion.ui.home.HomeScreen
+import com.mukund.bookcompanion.ui.editor.BookEditor
+import com.mukund.bookcompanion.ui.editor.NEW_BOOK_ID
 import com.mukund.bookcompanion.ui.overview.Overview
 import com.mukund.bookcompanion.ui.settings.SettingScreen
 import com.mukund.bookcompanion.ui.settings.backup.Backup_Screen
@@ -60,6 +63,9 @@ fun NavGraph(
                         },
                         settings = {
                             navController.navigate(SETTINGS_SCREEN)
+                        },
+                        addBook = {
+                            navController.navigate("$EDITOR_SCREEN/$NEW_BOOK_ID")
                         }
                     )
                 }
@@ -88,6 +94,24 @@ fun NavGraph(
                 ) { navBackStackEntry ->
                     val bookId = navBackStackEntry.arguments?.getInt(BOOK_ID) ?: 0
                     Overview(
+                        bookId = bookId,
+                        backPress = { navController.popBackStack() },
+                        editBook = {
+                            navController.navigate("$EDITOR_SCREEN/$bookId")
+                        },
+                    )
+                }
+                // EDITOR (new entry or edit existing)
+                composable(
+                    route = "$EDITOR_SCREEN/{$BOOK_ID}",
+                    arguments = listOf(
+                        navArgument(BOOK_ID) {
+                            type = IntType
+                        },
+                    )
+                ) { navBackStackEntry ->
+                    val bookId = navBackStackEntry.arguments?.getInt(BOOK_ID) ?: NEW_BOOK_ID
+                    BookEditor(
                         bookId = bookId,
                         backPress = { navController.popBackStack() },
                     )

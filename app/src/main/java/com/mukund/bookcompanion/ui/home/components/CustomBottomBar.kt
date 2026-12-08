@@ -13,10 +13,6 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -26,7 +22,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mukund.bookcompanion.R
-import com.mukund.bookcompanion.ui.home.BooksViewModel
 import com.mukund.bookcompanion.ui.theme.AppType
 import com.mukund.bookcompanion.ui.theme.bookColors
 
@@ -36,10 +31,9 @@ import com.mukund.bookcompanion.ui.theme.bookColors
 @ExperimentalMaterial3Api
 @Composable
 fun CustomBottomBar(
-    viewModel: BooksViewModel,
+    onAddBook: () -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    var showSheet by rememberSaveable { mutableStateOf(false) }
     val borderColor = bookColors.rule
 
     BottomAppBar(
@@ -67,7 +61,7 @@ fun CustomBottomBar(
             ExtendedFloatingActionButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-                    showSheet = true
+                    onAddBook()
                 },
                 containerColor = bookColors.ink,
                 contentColor = bookColors.paper,
@@ -88,13 +82,4 @@ fun CustomBottomBar(
             )
         }
     )
-
-    if (showSheet) {
-        BookAdditionBottomSheet(
-            onDismiss = { showSheet = false },
-            addBook = { book -> viewModel.addBook(book) },
-            books = viewModel.books,
-            updateBook = { },
-        )
-    }
 }

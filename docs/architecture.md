@@ -7,6 +7,7 @@ MainActivity
   └── NavGraph (theme selection and navigation)
         ├── HomeScreen ───────────── BooksViewModel
         ├── Overview ─────────────── BooksViewModel
+        ├── BookEditor ───────────── BooksViewModel
         ├── Backup_Screen ────────── BooksViewModel
         └── SettingScreen ────────── SettingsViewModel
 

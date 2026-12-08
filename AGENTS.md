@@ -16,12 +16,12 @@
 **Architecture Overview**
 - Entry point: `MainActivity` → `NavGraph` (provides theme via `SettingsViewModel`).
 - Screens are composables wired to two ViewModels:
-  - `BooksViewModel` (home, overview, backup) – injects `BooksDao` directly. There is **no** repository layer.
+  - `BooksViewModel` (home, overview, editor, backup) – injects `BooksDao` directly. There is **no** repository layer.
   - `SettingsViewModel` – uses `DataStore<Preferences>` for theme persistence.
 - **Domain layer** (`domain/`): `Book` Room entity only (it imports Room).
 - **Data layer** (`data/network/`): Room `BooksDao` and `BooksDatabase` (with migrations).
 - **DI** (`di/AppModule.kt`): Hilt provides singleton `BooksDatabase`, `BooksDao`, and `DataStore`.
-- **Navigation** (`navigation/NavGraph.kt` + `Screen` routes): books, overview/{bookId}, settings, libraries, backup.
+- **Navigation** (`navigation/NavGraph.kt` + `Screen` routes): books, overview/{bookId}, editor/{bookId} (0 = new entry), settings, libraries, backup.
 - **Backup I/O** (`ui/settings/backup/BackupFile.kt`): JSON import/export, size limits; tested in `BackupFunctionsTest`.
 - Theme resolution utility (pure function) lives in `navigation/NavGraph.kt` – use it in tests.
 

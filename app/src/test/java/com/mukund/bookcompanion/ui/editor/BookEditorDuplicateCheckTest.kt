@@ -1,13 +1,12 @@
-package com.mukund.bookcompanion.ui.home
+package com.mukund.bookcompanion.ui.editor
 
 import com.mukund.bookcompanion.data.testBook
-import com.mukund.bookcompanion.ui.home.components.isDuplicateEntry
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The edit sheet's duplicate check (same title+author+year as another book). */
-class SheetDuplicateCheckTest {
+/** The editor's duplicate check (same title+author+year as another book). */
+class BookEditorDuplicateCheckTest {
 
     private val dune = testBook.copy(title = "Dune", author = "Frank Herbert", year = 1965)
 

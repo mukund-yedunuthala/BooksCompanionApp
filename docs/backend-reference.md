@@ -91,7 +91,7 @@ DAO methods are not declared `suspend`. List and detail reads return flows, whic
 - `getBooksSnapshot()` suspends until it receives the first list value from the DAO flow selected by the current sort option.
 - `addBook`, `updateBook`, and `deleteBook` start ViewModel coroutines on `Dispatchers.IO` and call the corresponding DAO method. `insertAllBooks` is suspending and returns after the DAO insert completes on `Dispatchers.IO`.
 
-The home entry sheet builds a `Book` and calls `addBook`. The overview observes `bookDetail`, submits edited copies via `updateBook`, updates rating through the same path, and deletes via `deleteBook`.
+The editor screen (`ui/editor/BookEditor.kt`) builds a `Book` and calls `addBook` for a new entry, or loads the book by id and submits edited copies via `updateBook`. The overview observes `bookDetail`, updates rating through `updateBook`, and deletes via `deleteBook`.
 
 ## Settings DataStore
 

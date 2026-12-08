@@ -29,6 +29,7 @@ fun HomeScreen(
     viewModel: BooksViewModel = hiltViewModel(),
     navigateTo: (id: Int) -> Unit,
     settings: () -> Unit,
+    addBook: () -> Unit,
 ) {
     var currentCategory by rememberSaveable { mutableStateOf(BookCategory.All) }
 
@@ -60,7 +61,7 @@ fun HomeScreen(
         },
         bottomBar = {
             CustomBottomBar(
-                viewModel = viewModel
+                onAddBook = addBook
             )
         },
     ) { paddingValues ->

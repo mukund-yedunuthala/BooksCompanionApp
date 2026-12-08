@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import com.mukund.bookcompanion.R
 import com.mukund.bookcompanion.core.Constants.Companion.NO_VALUE
 import com.mukund.bookcompanion.domain.model.Book
-import com.mukund.bookcompanion.ui.home.components.BookAdditionBottomSheet
 import com.mukund.bookcompanion.ui.components.StatusDot
 import com.mukund.bookcompanion.ui.components.statusColor
 import com.mukund.bookcompanion.ui.home.BookCategory
@@ -60,12 +59,11 @@ import com.mukund.bookcompanion.ui.theme.bookColors
 fun OverviewContent(
     modifier: Modifier = Modifier,
     book: Book,
-    books: List<Book> = emptyList(),
     onDeleteBook: (Book) -> Unit,
     onUpdateBook: (Book) -> Unit,
+    onEditBook: () -> Unit,
 ) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
-    var showEditSheet by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -203,7 +201,7 @@ fun OverviewContent(
                     .weight(1f)
                     .heightIn(min = 48.dp)
                     .background(color = bookColors.ink)
-                    .clickable(role = Role.Button) { showEditSheet = true }
+                    .clickable(role = Role.Button) { onEditBook() }
                     .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -300,17 +298,6 @@ fun OverviewContent(
                 }
             )
         }
-        if (showEditSheet) {
-            BookAdditionBottomSheet(
-                onDismiss = { showEditSheet = false },
-                addBook = {},           // not used in edit mode
-                // Just persist; the sheet closes itself and the getBook flow refreshes this
-                // screen in place. (Previously this also popped back to Home, hiding the edit.)
-                updateBook = { updated -> onUpdateBook(updated) },
-                books = books,
-                bookToEdit = book,
-            )
-        }
     }
 }
 
@@ -384,6 +371,7 @@ fun PreviewOverview() {
         book = book,
         onDeleteBook = {},
         modifier = Modifier,
-        onUpdateBook = {}
+        onUpdateBook = {},
+        onEditBook = {}
     )
 }

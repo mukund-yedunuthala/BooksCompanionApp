@@ -61,7 +61,7 @@ val colors = LocalBookCompanionColors.current
 ### Rules
 - Always use semantic tokens (`ink`, `paper`, `rule`) — not raw hex.
 - Accents (`terracotta`, `sage`, `ochre`) are the same in light and dark; use them for icons and status indicators. Use `terracottaText` for terracotta-colored text.
-- `paperDeep` is for elevated surfaces (cards, bottom sheet interiors) — not for full-screen backgrounds.
+- `paperDeep` is for elevated surfaces (cards, panels) — not for full-screen backgrounds.
 
 ---
 
@@ -121,7 +121,7 @@ Use these instead of hardcoded `dp` values.
 
 | Token | Value | Use |
 |---|---|---|
-| `small` | 4dp | Small curves (sheet drag handle) |
+| `small` | 4dp | Small curves (tags, badges) |
 | `pill` | 999dp | Fully rounded buttons, chips |
 
 ---
