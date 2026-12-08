@@ -16,6 +16,9 @@ class Constants {
         //Arguments
         const val BOOK_ID = "bookId"
 
+        // Sentinel id for a book that Room has not inserted yet
+        const val NEW_BOOK_ID = 0
+
         //Empty optional value
         const val NO_VALUE = ""
     }

@@ -121,7 +121,6 @@ Use these instead of hardcoded `dp` values.
 
 | Token | Value | Use |
 |---|---|---|
-| `small` | 4dp | Small curves (tags, badges) |
 | `pill` | 999dp | Fully rounded buttons, chips |
 
 ---

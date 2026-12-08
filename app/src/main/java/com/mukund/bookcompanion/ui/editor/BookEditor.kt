@@ -2,6 +2,7 @@ package com.mukund.bookcompanion.ui.editor
 
 import com.mukund.bookcompanion.design.BookCompanionBorders
 import com.mukund.bookcompanion.design.BookCompanionSpacing
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.mukund.bookcompanion.R
+import com.mukund.bookcompanion.core.Constants.Companion.NEW_BOOK_ID
 import com.mukund.bookcompanion.domain.model.Book
 import com.mukund.bookcompanion.ui.home.BookCategory
 import com.mukund.bookcompanion.ui.home.BookDetailState
@@ -48,13 +50,13 @@ import com.mukund.bookcompanion.ui.home.BooksViewModel
 import com.mukund.bookcompanion.ui.home.components.CategoryButtonGroupNew
 import com.mukund.bookcompanion.ui.home.components.EditorialDateField
 import com.mukund.bookcompanion.ui.home.components.EditorialTextField
+import com.mukund.bookcompanion.ui.home.isDuplicateEntry
 import com.mukund.bookcompanion.ui.settings.components.BackNavRow
 import com.mukund.bookcompanion.ui.theme.AppType
 import com.mukund.bookcompanion.ui.theme.bookColors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-
-/** Book id used by the Editor route for a new entry; Room generates the real one. */
-const val NEW_BOOK_ID = 0
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,14 +72,19 @@ fun BookEditor(
     }
 
     val scope = rememberCoroutineScope()
-    // Wait for the write: popping first would clear the ViewModel and cancel it.
+    var isSaving by remember { mutableStateOf(false) }
+    // One write at a time, and the screen cannot be left until it completes:
+    // popping clears the ViewModel, which cancels its write.
     val saveBook: (Book) -> Unit = { book ->
-        scope.launch {
-            if (book.id == NEW_BOOK_ID) viewModel.addBook(book).join()
-            else viewModel.updateBook(book).join()
-            backPress()
+        if (!isSaving) {
+            isSaving = true
+            scope.afterCompletion(viewModel.saveBook(book)) {
+                isSaving = false
+                backPress()
+            }
         }
     }
+    BackHandler(enabled = isSaving) { }
 
     Scaffold(
         containerColor = bookColors.paper,
@@ -90,8 +97,8 @@ fun BookEditor(
                 navigationIcon = {
                     BackNavRow(
                         text = stringResource(R.string.cancel),
-                        description = stringResource(R.string.back),
-                        onClick = backPress,
+                        description = stringResource(R.string.cancel),
+                        onClick = { if (!isSaving) backPress() },
                     )
                 },
                 title = {},
@@ -103,6 +110,7 @@ fun BookEditor(
                 modifier = Modifier.padding(innerPadding),
                 bookToEdit = null,
                 books = viewModel.books,
+                saving = isSaving,
                 onSave = saveBook,
             )
 
@@ -133,6 +141,7 @@ fun BookEditor(
                     modifier = Modifier.padding(innerPadding),
                     bookToEdit = state.book,
                     books = viewModel.books,
+                    saving = isSaving,
                     onSave = saveBook,
                 )
             }
@@ -145,6 +154,7 @@ private fun BookEditorForm(
     modifier: Modifier,
     bookToEdit: Book?,
     books: List<Book>,
+    saving: Boolean,
     onSave: (Book) -> Unit,
 ) {
     val isEditMode = bookToEdit != null
@@ -176,6 +186,7 @@ private fun BookEditorForm(
     }
     val isYearValid = year.isBlank() || year.toLongOrNull() != null
     val isValid = title.isNotBlank() && author.isNotBlank() && isYearValid && !isDuplicate
+    val canSubmit = isValid && !saving
 
     LazyColumn(
         modifier = modifier
@@ -337,9 +348,9 @@ private fun BookEditorForm(
                     .fillMaxWidth()
                     .padding(vertical = BookCompanionSpacing.lg)
                     .background(
-                        color = if (isValid) bookColors.ink else bookColors.rule
+                        color = if (canSubmit) bookColors.ink else bookColors.rule
                     )
-                    .clickable(enabled = isValid, role = Role.Button) {
+                    .clickable(enabled = canSubmit, role = Role.Button) {
                         haptic.performHapticFeedback(HapticFeedbackType.Confirm)
                         onSave(
                             if (bookToEdit != null) {
@@ -381,7 +392,7 @@ private fun BookEditorForm(
                         else R.string.sheet_submit_add
                     ),
                     style = AppType.sheetActionSerif,
-                    color = if (isValid) bookColors.paper else bookColors.inkFaint,
+                    color = if (canSubmit) bookColors.paper else bookColors.inkFaint,
                 )
             }
         }
@@ -390,16 +401,10 @@ private fun BookEditorForm(
 
 private fun String.trimToNull(): String? = trim().ifBlank { null }
 
-/** Same (title, author, year) as another entry, ignoring the one being edited. */
-internal fun isDuplicateEntry(
-    books: List<Book>,
-    excludeId: Int?,
-    title: String,
-    author: String,
-    year: Long,
-): Boolean = books.any { book ->
-    book.id != excludeId &&
-        book.title.trim().equals(title.trim(), ignoreCase = true) &&
-        book.author.trim().equals(author.trim(), ignoreCase = true) &&
-        book.year == year
+/** Runs [onDone] only after [write] finishes, so navigation cannot outrun the write. */
+internal fun CoroutineScope.afterCompletion(write: Job, onDone: () -> Unit) {
+    launch {
+        write.join()
+        onDone()
+    }
 }

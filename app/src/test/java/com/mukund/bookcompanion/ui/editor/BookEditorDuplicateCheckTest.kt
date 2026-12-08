@@ -1,6 +1,7 @@
 package com.mukund.bookcompanion.ui.editor
 
 import com.mukund.bookcompanion.data.testBook
+import com.mukund.bookcompanion.ui.home.isDuplicateEntry
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

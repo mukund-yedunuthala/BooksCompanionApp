@@ -145,7 +145,6 @@ object BookCompanionSpacing {
 
 // ─── Corner Radius ──────────────────────────────────────────
 object BookCompanionRadius {
-    val small: Dp = 4.dp        // small curves (tags, badges)
     val pill: Dp = 999.dp       // fully rounded buttons/badges
 }
 

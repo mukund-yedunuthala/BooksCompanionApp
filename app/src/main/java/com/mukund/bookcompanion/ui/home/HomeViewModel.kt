@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mukund.bookcompanion.core.Constants.Companion.NEW_BOOK_ID
 import com.mukund.bookcompanion.data.network.BooksDao
 import com.mukund.bookcompanion.domain.model.Book
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -103,6 +104,10 @@ class BooksViewModel @Inject constructor(
     fun addBook(book: Book) = viewModelScope.launch(Dispatchers.IO) {
         booksDao.addBook(book)
     }
+
+    /** Insert when the book has no id yet, otherwise update. Returns the write job. */
+    fun saveBook(book: Book): Job =
+        if (book.id == NEW_BOOK_ID) addBook(book) else updateBook(book)
 
     fun updateBook(book: Book) = viewModelScope.launch(Dispatchers.IO) {
         booksDao.updateBook(book)

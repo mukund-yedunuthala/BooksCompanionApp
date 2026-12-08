@@ -10,7 +10,7 @@ import com.google.gson.stream.JsonWriter
 import com.mukund.bookcompanion.domain.model.Book
 import com.mukund.bookcompanion.ui.home.BookCategory
 import com.mukund.bookcompanion.ui.home.BooksViewModel
-import com.mukund.bookcompanion.ui.editor.isDuplicateEntry
+import com.mukund.bookcompanion.ui.home.isDuplicateEntry
 import kotlinx.coroutines.CancellationException
 import java.io.ByteArrayOutputStream
 import java.io.IOException

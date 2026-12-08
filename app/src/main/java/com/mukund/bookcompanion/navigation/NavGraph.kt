@@ -14,11 +14,11 @@ import com.mukund.bookcompanion.core.Constants.Companion.BOOK_ID
 import com.mukund.bookcompanion.core.Constants.Companion.BOOKS_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.EDITOR_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.LIBRARIES_SCREEN
+import com.mukund.bookcompanion.core.Constants.Companion.NEW_BOOK_ID
 import com.mukund.bookcompanion.core.Constants.Companion.OVERVIEW_SCREEN
 import com.mukund.bookcompanion.core.Constants.Companion.SETTINGS_SCREEN
 import com.mukund.bookcompanion.ui.home.HomeScreen
 import com.mukund.bookcompanion.ui.editor.BookEditor
-import com.mukund.bookcompanion.ui.editor.NEW_BOOK_ID
 import com.mukund.bookcompanion.ui.overview.Overview
 import com.mukund.bookcompanion.ui.settings.SettingScreen
 import com.mukund.bookcompanion.ui.settings.backup.Backup_Screen
