@@ -3,7 +3,6 @@ package com.mukund.bookcompanion.ui.settings.backup
 import com.mukund.bookcompanion.design.BookCompanionBorders
 import com.mukund.bookcompanion.design.BookCompanionSpacing
 import android.app.Activity
-import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -20,10 +19,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -51,11 +49,8 @@ fun Backup_Screen(
     val context = LocalContext.current
     val resolver = context.contentResolver
     val scope = rememberCoroutineScope()
-    LaunchedEffect(Unit) {
-        viewModel.getBooks()
-    }
 
-    var pendingRestoreUri by remember { mutableStateOf<Uri?>(null) }
+    var pendingRestoreUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     val importLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
@@ -131,7 +126,7 @@ fun Backup_Screen(
                 .padding(paddingValues)
         ) {
             item {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
                 CustomEntryButton(
                     onClick = { activityResultLauncher.launch(createBackupIntent()) },
                     leadText = stringResource(R.string.backup_create),

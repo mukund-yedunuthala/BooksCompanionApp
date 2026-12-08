@@ -1,9 +1,11 @@
 package com.mukund.bookcompanion.ui.home.components
 
 import com.mukund.bookcompanion.design.BookCompanionBorders
+import com.mukund.bookcompanion.design.BookCompanionSpacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -33,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mukund.bookcompanion.R
 import com.mukund.bookcompanion.ui.theme.AppType
 import com.mukund.bookcompanion.ui.theme.bookColors
 import java.time.Instant
@@ -82,7 +85,7 @@ fun EditorialTextField(
                 .onFocusChanged { isFocused = it.isFocused },
             decorationBox = { inner ->
                 Column {
-                    Box(modifier = Modifier.padding(bottom = 8.dp)) {
+                    Box(modifier = Modifier.padding(bottom = BookCompanionSpacing.sm)) {
                         if (value.isEmpty()) {
                             Text(
                                 text = placeholder,
@@ -135,7 +138,7 @@ fun EditorialDateField(
                 },
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         ) {
-            Box(modifier = Modifier.padding(bottom = 8.dp)) {
+            Box(modifier = Modifier.padding(bottom = BookCompanionSpacing.sm)) {
                 Text(
                     text = value.ifEmpty { placeholder },
                     style = AppType.input,
@@ -157,8 +160,16 @@ fun EditorialDateField(
                 }) { Text(stringResource(android.R.string.ok)) }
             },
             dismissButton = {
-                TextButton(onClick = { showPicker = false }) {
-                    Text(stringResource(android.R.string.cancel))
+                Row {
+                    if (value.isNotEmpty()) {
+                        TextButton(onClick = {
+                            onChange("")
+                            showPicker = false
+                        }) { Text(stringResource(R.string.clear)) }
+                    }
+                    TextButton(onClick = { showPicker = false }) {
+                        Text(stringResource(android.R.string.cancel))
+                    }
                 }
             }
         ) {

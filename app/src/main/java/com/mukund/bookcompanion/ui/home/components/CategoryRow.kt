@@ -1,6 +1,8 @@
 package com.mukund.bookcompanion.ui.home.components
 
 import com.mukund.bookcompanion.design.BookCompanionBorders
+import com.mukund.bookcompanion.design.BookCompanionOpacity
+import com.mukund.bookcompanion.design.BookCompanionSpacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.selectable
@@ -11,8 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -41,10 +41,10 @@ fun CategoryButtonGroupNew(
         modifier = modifier
             .fillMaxWidth()
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(BookCompanionSpacing.sm)
     ) {
         categories.forEach { category ->
-            val isActive = currentCategory == category.statusLabel
+            val isActive = BookCategory.statusOf(currentCategory) == category
 
             Box(
                 modifier = Modifier
@@ -76,7 +76,7 @@ fun CategoryButtonGroupNew(
                     StatusDot(
                         status = category.statusLabel.orEmpty(),
                         unreadRingColor = if (isActive)
-                            bookColors.paper.copy(alpha = 0.6f)
+                            bookColors.paper.copy(alpha = BookCompanionOpacity.medium)
                             else bookColors.inkFaint,
                     )
                     Text(

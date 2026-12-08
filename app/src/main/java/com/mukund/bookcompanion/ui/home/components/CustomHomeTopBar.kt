@@ -71,7 +71,7 @@ fun HomeTopBarControls(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp, bottom = 18.dp),
+                    .padding(top = BookCompanionSpacing.md, bottom = 18.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -82,7 +82,7 @@ fun HomeTopBarControls(
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(BookCompanionSpacing.xs)
                 ) {
                     val nextSortOption = SortOption.entries[(sortOption.ordinal + 1) % SortOption.entries.size]
                     Text(
@@ -165,7 +165,7 @@ fun HomeBrandingHeader(books: List<Book>) {
                 verticalAlignment = Alignment.Bottom,
             ) {
                 val readCount = remember(books) {
-                    books.count { it.status == BookCategory.Read.statusLabel }
+                    books.count { BookCategory.statusOf(it.status) == BookCategory.Read }
                 }
                 val totalCount = books.size
 
@@ -174,7 +174,7 @@ fun HomeBrandingHeader(books: List<Book>) {
                         text = stringResource(R.string.home_progress_label).uppercase(),
                         style = AppType.labelMicroMono,
                         color = bookColors.inkFaint,
-                        modifier = Modifier.padding(bottom = 4.dp)
+                        modifier = Modifier.padding(bottom = BookCompanionSpacing.xs)
                     )
                     Row(
                         verticalAlignment = Alignment.Bottom,
@@ -227,7 +227,7 @@ fun HomeFilterHeader(
             setCurrentCategory = setCurrentCategory,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = BookCompanionSpacing.gutter, vertical = 4.dp),
+                .padding(horizontal = BookCompanionSpacing.gutter, vertical = BookCompanionSpacing.xs),
             books = books,
         )
     }
@@ -256,10 +256,8 @@ fun FilterTabs(
         categories.forEach { category ->
             val isActive = currentCategory == category
             val count = remember(books, category) {
-                when (category.statusLabel) {
-                    null -> books.size
-                    else -> books.count { it.status == category.statusLabel }
-                }
+                if (category == BookCategory.All) books.size
+                else books.count { BookCategory.statusOf(it.status) == category }
             }
 
             val activeColor = bookColors.ink
@@ -277,7 +275,7 @@ fun FilterTabs(
                         }
                     }
                     .heightIn(min = 48.dp)
-                    .padding(end = 20.dp, top = 4.dp, bottom = 4.dp)
+                    .padding(end = 20.dp, top = BookCompanionSpacing.xs, bottom = BookCompanionSpacing.xs)
                     .drawBehind {
                         if (isActive) {
                             val strokeWidth = 1.5.dp.toPx()

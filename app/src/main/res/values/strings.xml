@@ -17,18 +17,14 @@
     <string name="settings_about_libraries_subtext">Open source libraries</string>
     <string name="settings_about_privacy_policy">Privacy Policy</string>
     <string name="settings_back_button_description">Return to home</string>
-    <string name="overview_title">Overview</string>
     <string name="overview_not_found">That book is no longer in your library.</string>
     <string name="home_empty_all">Your library is empty.\nTap New entry to add your first book.</string>
     <string name="home_empty_filtered">No %1$s books yet.</string>
     <string name="home_sort_by">Sort by %1$s</string>
     <string name="edit">Edit</string>
     <string name="back">Back to home</string>
-    <string name="genre_label">Genre:</string>
-    <string name="isbn_label">ISBN</string>
     <string name="delete">Delete</string>
     <string name="delete_dialog_title">Delete this book?</string>
-    <string name="delete_dialog_body">This will remove the entry permanently.</string>
     <string name="delete_dialog_confirm_body">Remove “%1$s” from your library? This can\'t be undone.</string>
     <!-- Rating control -->
     <string name="overview_rating_description">Rating: %1$d of 5 stars</string>
@@ -36,6 +32,7 @@
     <string name="overview_clear_rating">Clear rating</string>
     <string name="delete_confirm">Confirm</string>
     <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
 
     <!-- Backup &amp; Restore -->
     <string name="backup_import_success">Restored %1$d books</string>
@@ -46,8 +43,8 @@
     <string name="backup_export_success">Backup created</string>
     <string name="backup_export_error">Couldn\'t create the backup file</string>
     <string name="backup_export_error_too_large">This backup is larger than the 10 MB limit</string>
-    <string name="backup_restore_warning_title">Replace matching books?</string>
-    <string name="backup_restore_warning_body">Books in this backup with IDs already in your library will replace those entries. This can overwrite newer details.</string>
+    <string name="backup_restore_warning_title">Restore this backup?</string>
+    <string name="backup_restore_warning_body">Books from the backup are added to your library. Books that are already in your library are updated with the backup\'s details.</string>
     <string name="backup_restore_confirm">Restore backup</string>
 
     <!-- Home wordmark / header -->

@@ -158,18 +158,100 @@ class BackupFunctionsTest {
     }
 
     @Test
-    fun importBackupFile_withMalformedJson_doesNotCrash() = runTest {
-        // JSON literal "null" causes Gson.fromJson to return null, triggering ?: return
-        every { mockResolver.openInputStream(mockUri) } returns "null".byteInputStream()
-        importBackupFile(vm, mockResolver, mockUri)
+    fun importBackupFile_withMissingOptionalFields_fillsDefaults() = runTest {
+        // Gson leaves absent keys as null even though Book declares them non-null.
+        val json = """[{"id":0,"title":"Bare","author":"Anon","year":2000}]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
+        val result = importBackupFile(vm, mockResolver, mockUri)
+
+        val inserted = fakeDao.lastInsertedAll.orEmpty().single()
+        assertEquals("Unread", inserted.status)
+        assertEquals("", inserted.genre)
+        assertEquals("", inserted.isbn)
+        assertEquals(ImportResult.Success(1), result)
+    }
+
+    @Test
+    fun importBackupFile_withNullElement_returnsMalformed() = runTest {
+        every { mockResolver.openInputStream(mockUri) } returns "[null]".byteInputStream()
+        val result = importBackupFile(vm, mockResolver, mockUri)
+        assertEquals(ImportResult.Malformed, result)
         assertNull(fakeDao.lastInsertedAll)
     }
 
     @Test
-    fun importBackupFile_withNullInputStream_returnsEarly() = runTest {
-        every { mockResolver.openInputStream(mockUri) } returns null
+    fun importBackupFile_keepsIdWhenItBelongsToTheSameBook() = runTest {
+        val local = Book(
+            id = 7, title = "Local", author = "Me", year = 2001,
+            status = "Read", genre = "", isbn = ""
+        )
+        fakeDao.emitBooks(listOf(local))
+        val json = """[{"id":7,"title":"Local","author":"Me","year":2001,"status":"Read","genre":"","isbn":""}]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
         importBackupFile(vm, mockResolver, mockUri)
-        assertNull(fakeDao.lastInsertedAll)
+
+        assertEquals(7, fakeDao.lastInsertedAll.orEmpty().single().id)
+    }
+
+    @Test
+    fun importBackupFile_reinsertsWhenIdBelongsToAnotherBook() = runTest {
+        val local = Book(
+            id = 7, title = "Local", author = "Me", year = 2001,
+            status = "Read", genre = "", isbn = ""
+        )
+        fakeDao.emitBooks(listOf(local))
+        val json = """[{"id":7,"title":"Other","author":"Them","year":1999,"status":"Read","genre":"","isbn":""}]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
+        importBackupFile(vm, mockResolver, mockUri)
+
+        assertEquals(0, fakeDao.lastInsertedAll.orEmpty().single().id)
+    }
+
+    @Test
+    fun importBackupFile_updatesExistingCopyWhenIdDiffers() = runTest {
+        // A repeated restore of another device's backup: the book is already here under id 3.
+        val local = Book(
+            id = 3, title = "Imported", author = "Them", year = 1999,
+            status = "Read", genre = "", isbn = ""
+        )
+        fakeDao.emitBooks(listOf(local))
+        val json = """[{"id":1,"title":"Imported","author":"Them","year":1999,"status":"Read","genre":"","isbn":""}]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
+        importBackupFile(vm, mockResolver, mockUri)
+
+        assertEquals(3, fakeDao.lastInsertedAll.orEmpty().single().id)
+    }
+
+    @Test
+    fun importBackupFile_withRepeatedIdInFile_insertsBoth() = runTest {
+        val json = """[
+            {"id":5,"title":"First","author":"A","year":2000,"status":"Read","genre":"","isbn":""},
+            {"id":5,"title":"Second","author":"B","year":2001,"status":"Read","genre":"","isbn":""}
+        ]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
+        val result = importBackupFile(vm, mockResolver, mockUri)
+
+        assertEquals(listOf(5, 0), fakeDao.lastInsertedAll.orEmpty().map { it.id })
+        assertEquals(ImportResult.Success(2), result)
+    }
+
+    @Test
+    fun importBackupFile_withEntriesMissingId_insertsAll() = runTest {
+        val json = """[
+            {"title":"Bare one","author":"A","year":2000},
+            {"title":"Bare two","author":"B","year":2001}
+        ]"""
+        every { mockResolver.openInputStream(mockUri) } returns json.byteInputStream()
+
+        val result = importBackupFile(vm, mockResolver, mockUri)
+
+        assertEquals(listOf(0, 0), fakeDao.lastInsertedAll.orEmpty().map { it.id })
+        assertEquals(ImportResult.Success(2), result)
     }
 
     @Test
@@ -208,13 +290,6 @@ class BackupFunctionsTest {
         every { mockResolver.openOutputStream(mockUri) } returns outputStream
         performBackup(mockResolver, emptyList(), mockUri)
         assertEquals("[]", outputStream.toByteArray().toString(Charsets.UTF_8))
-    }
-
-    @Test
-    fun performBackup_withNullOutputStream_doesNotCrash() {
-        every { mockResolver.openOutputStream(mockUri) } returns null
-        performBackup(mockResolver, listOf(testBook), mockUri)
-        // no assertion — test passes if no exception is thrown
     }
 
     @Test

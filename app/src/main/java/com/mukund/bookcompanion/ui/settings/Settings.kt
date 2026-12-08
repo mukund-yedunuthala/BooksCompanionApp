@@ -13,24 +13,16 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -106,7 +98,7 @@ fun SettingScreen(
                 .padding(paddingValues)
         ) {
             item {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
 
                 SectionHeader(stringResource(R.string.settings_section_general))
 
@@ -129,13 +121,13 @@ fun SettingScreen(
                     leadText = stringResource(R.string.settings_general_backup_restore),
                 )
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
                 HorizontalDivider(
                     color = bookColors.rule,
                     thickness = BookCompanionBorders.hairline,
                     modifier = Modifier.padding(horizontal = BookCompanionSpacing.gutter)
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
 
                 SectionHeader(stringResource(R.string.settings_section_about))
 
@@ -186,6 +178,6 @@ private fun SectionHeader(text: String) {
         text = text.uppercase(),
         style = AppType.labelMicroMono,
         color = bookColors.inkFaint,
-        modifier = Modifier.padding(horizontal = BookCompanionSpacing.gutter, vertical = 12.dp)
+        modifier = Modifier.padding(horizontal = BookCompanionSpacing.gutter, vertical = BookCompanionSpacing.md)
     )
 }

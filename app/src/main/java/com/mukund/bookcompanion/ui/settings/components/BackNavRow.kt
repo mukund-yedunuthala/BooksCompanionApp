@@ -17,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mukund.bookcompanion.R
+import com.mukund.bookcompanion.design.BookCompanionSpacing
 import com.mukund.bookcompanion.ui.theme.AppType
 import com.mukund.bookcompanion.ui.theme.bookColors
 
@@ -35,7 +36,7 @@ fun BackNavRow(
                 role = Role.Button
             ) { onClick() }
             .heightIn(min = 48.dp)
-            .padding(top = 12.dp, bottom = 18.dp),
+            .padding(top = BookCompanionSpacing.md, bottom = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {

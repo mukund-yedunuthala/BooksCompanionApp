@@ -1,6 +1,7 @@
 package com.mukund.bookcompanion.ui.home.components
 
 import com.mukund.bookcompanion.design.BookCompanionBorders
+import com.mukund.bookcompanion.design.BookCompanionRadius
 import com.mukund.bookcompanion.design.BookCompanionSpacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -98,12 +99,12 @@ fun BookAdditionBottomSheet(
         dragHandle = {
             Box(
                 modifier = Modifier
-                    .padding(top = 16.dp, bottom = 4.dp)
+                    .padding(top = BookCompanionSpacing.lg, bottom = BookCompanionSpacing.xs)
                     .width(32.dp)
                     .height(3.dp)
                     .background(
                         color = bookColors.rule,
-                        shape = RoundedCornerShape(2.dp)
+                        shape = RoundedCornerShape(BookCompanionRadius.small)
                     )
             )
         }
@@ -112,7 +113,7 @@ fun BookAdditionBottomSheet(
             modifier = Modifier
                 .imePadding()
                 .padding(horizontal = BookCompanionSpacing.gutter)
-                .padding(bottom = 32.dp)
+                .padding(bottom = BookCompanionSpacing.xxl)
         ) {
             item {
 
@@ -120,7 +121,7 @@ fun BookAdditionBottomSheet(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp, bottom = 20.dp),
+                        .padding(top = BookCompanionSpacing.xs, bottom = 20.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.Bottom
                 ) {
@@ -133,7 +134,7 @@ fun BookAdditionBottomSheet(
                             style = AppType.labelMicroMono,
                             color = bookColors.inkFaint,
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(BookCompanionSpacing.xs))
                         Text(
                             text = stringResource(
                                 if (isEditMode) R.string.sheet_edit_title
@@ -227,14 +228,14 @@ fun BookAdditionBottomSheet(
                     singleLine = false,
                 )
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
 
                 // ── Status ────────────────────────────────────
                 Text(
                     text = stringResource(R.string.sheet_field_status).uppercase(),
                     style = AppType.labelMicroMono,
                     color = bookColors.inkFaint,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    modifier = Modifier.padding(bottom = BookCompanionSpacing.sm)
                 )
                 CategoryButtonGroupNew(
                     currentCategory = category,
@@ -242,7 +243,7 @@ fun BookAdditionBottomSheet(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.lg))
 
                 // ── Validation message ────────────────────────
                 Text(
@@ -254,16 +255,16 @@ fun BookAdditionBottomSheet(
                     style = AppType.labelSmallLight,
                     color = if (isDuplicate || !isYearValid) bookColors.terracottaText
                     else bookColors.inkFaint,
-                    modifier = Modifier.padding(bottom = 4.dp)
+                    modifier = Modifier.padding(bottom = BookCompanionSpacing.xs)
                 )
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(BookCompanionSpacing.sm))
 
                 // ── Submit button ─────────────────────────────
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 16.dp)
+                        .padding(vertical = BookCompanionSpacing.lg)
                         .background(
                             color = if (isValid) bookColors.ink else bookColors.rule
                         )
@@ -303,7 +304,7 @@ fun BookAdditionBottomSheet(
                             }
                             closeSheet()
                         }
-                        .padding(vertical = 16.dp),
+                        .padding(vertical = BookCompanionSpacing.lg),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(

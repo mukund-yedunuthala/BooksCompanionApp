@@ -17,7 +17,7 @@ BookCompanionApp (@HiltAndroidApp)
 
 | Provided value | Construction |
 |---|---|
-| `BooksDatabase` | `Room.databaseBuilder(application, BooksDatabase::class.java, BOOK_TABLE)` with migrations 2→3, 3→4, and 4→5 |
+| `BooksDatabase` | `Room.databaseBuilder(application, BooksDatabase::class.java, BOOK_TABLE)` with migrations 1→2, 2→3, 3→4, and 4→5 |
 | `BooksDao` | `database.booksDao()` |
 | `DataStore<Preferences>` | `application.dataStore`, the `Context.dataStore` delegate declared in `SettingsViewModel.kt` |
 
@@ -50,11 +50,13 @@ New book entry code supplies `id = 0`; Room's generated primary key behavior is 
 
 | Migration | SQL changes |
 |---|---|
+| `MIGRATION_1_2` | Adds non-null `status TEXT`, default `''` (installs from the 2022 v1 release) |
 | `MIGRATION_2_3` | Adds non-null `genre TEXT` and `isbn TEXT`, each with default `''` |
 | `MIGRATION_3_4` | Adds nullable `rating INTEGER` |
 | `MIGRATION_4_5` | Adds nullable `notes`, `dateStarted`, `dateFinished`, and `language` text columns |
 
-The three migrations are registered on the database builder in `AppModule.kt`.
+All four migrations are registered on the database builder in `AppModule.kt`. Do not remove
+`MIGRATION_1_2`: without it every v1 install crashes at launch.
 
 `data/network/BooksDao.kt` exposes these operations:
 
@@ -88,7 +90,6 @@ DAO methods are not declared `suspend`. List and detail reads return flows, whic
 - `bookDetail` is a sealed state: `Loading`, `NotFound`, or `Loaded(Book)`.
 - `getBooksSnapshot()` suspends until it receives the first list value from the DAO flow selected by the current sort option.
 - `addBook`, `updateBook`, and `deleteBook` start ViewModel coroutines on `Dispatchers.IO` and call the corresponding DAO method. `insertAllBooks` is suspending and returns after the DAO insert completes on `Dispatchers.IO`.
-- The separate `book` Compose state and `updateTitle`, `updateGenre`, `updateISBN`, `updateAuthor`, `updateYear`, and `updateStatus` helpers are also present. These helpers update that in-memory `Book` value; `updateYear` only changes the value when input parses as a `Long`, and `updateStatus` trims its input.
 
 The home entry sheet builds a `Book` and calls `addBook`. The overview observes `bookDetail`, submits edited copies via `updateBook`, updates rating through the same path, and deletes via `deleteBook`.
 
@@ -124,23 +125,26 @@ The preference keys and defaults are:
 
 1. The screen launches `GetContent` with MIME type `application/json`.
 2. `importBackupFile(viewModel, resolver, uri)` opens the input stream and reads at most 10 MiB plus one byte to determine whether the limit is exceeded. Files larger than 10 MiB return `ImportResult.FileTooLarge` without buffering the remainder.
-3. Gson parses the JSON as an array of `Book`. A missing stream returns `EmptyStream`; a JSON `null` result or `JsonSyntaxException` returns `Malformed`. Entries missing required fields (title, author) also return `Malformed` — Gson reflection-fills missing keys with null.
-4. Parsed entries are passed to `BooksViewModel.insertAllBooks`, which delegates to `BooksDao.insertAll` (`REPLACE` conflict behavior) and suspends until it completes. The helper returns `Success(count)` after completion or `RestoreFailed` if the database insert throws an exception. Coroutine cancellation is rethrown.
+3. Gson parses the JSON as an array of `Book`. A missing stream returns `EmptyStream`; a JSON `null` result or `JsonSyntaxException` returns `Malformed`. Entries missing title or author (or a null array element) also return `Malformed` — Gson reflection-fills missing keys with null. Missing optional keys (`status`, `genre`, `isbn`) are filled with their defaults, and `status` is mapped onto the canonical Read/Unread/Reading label.
+4. An imported row reuses the row of the same book when one already exists — matched by id or by the same title, author and year — so restoring the same backup again updates that row instead of adding a copy. Otherwise it keeps its id when that id is free in the library and unused by an earlier row in the file, and gets a new row when it is not. A different local book that owns the id is never overwritten.
+5. Parsed entries are passed to `BooksViewModel.insertAllBooks`, which delegates to `BooksDao.insertAll` (`REPLACE` conflict behavior) and suspends until it completes. The helper returns `Success(count)` after completion or `RestoreFailed` if the database insert throws an exception. Coroutine cancellation is rethrown.
 
-The result types are `ImportResult.Success(count)`, `EmptyStream`, `FileTooLarge`, `Malformed`, and `RestoreFailed`; export results are `ExportResult.Success` and `NoOutputStream`. The screen displays a localized toast for the result. Export obtains a first DAO-flow snapshot through `getBooksSnapshot()` before serializing the selected file.
+The result types are `ImportResult.Success(count)`, `EmptyStream`, `FileTooLarge`, `Malformed`, and `RestoreFailed`; export results are `ExportResult.Success`, `NoOutputStream`, `FileTooLarge`, and `Failure`. The screen displays a localized toast for the result. Export obtains a first DAO-flow snapshot through `getBooksSnapshot()` before serializing the selected file.
 
 ## Android system backup configuration
 
-The manifest enables Android backup and references `res/xml/backup_rules.xml` and `res/xml/data_extraction_rules.xml`. Those rules exclude the `book_table` database from full/cloud backup and device transfer. The data extraction rules also exclude `datastore/settings.preferences_pb` for cloud backup and device transfer. The app's explicit JSON backup flow is separate from these Android system backup rules.
+The manifest sets `android:allowBackup="false"`. Android cloud backup and device transfer are
+therefore off; the library is moved only through the app's explicit JSON backup flow.
 
 ## Backend-related tests
 
 Unit tests are under `app/src/test/java/com/mukund/bookcompanion/`:
 
 - `data/FakeBooksDao.kt` provides flow-backed fake DAO behavior and records mutation calls.
-- `ui/home/BooksViewModel*Test.kt` covers list sorting and snapshots, detail flow state and replacement, CRUD delegation, field helpers, and year parsing.
+- `ui/home/BooksViewModel*Test.kt` covers list sorting and snapshots, detail flow state and replacement, and CRUD delegation.
 - `ui/settings/SettingsViewModelTest.kt` covers persisted theme preference behavior.
-- `ui/settings/backup/BackupFunctionsTest.kt` covers JSON import/export, malformed and oversized input (including bounded reads), restore write failures, empty data, and document intent properties.
+- `ui/settings/backup/BackupFunctionsTest.kt` covers JSON import/export, malformed and oversized input (including bounded reads), default filling, id-collision handling, restore write failures, empty data, and document intent properties.
+- `ui/settings/backup/BackupRestoreRoomTest.kt` restores into an in-memory Room database to check explicit/auto id ordering and that repeating a restore does not duplicate books.
 - `util/MainDispatcherRule.kt` supplies a test main dispatcher for coroutine/ViewModel tests.
 
-Run the unit test suite with `./gradlew test`.
+Run the unit test suite with `./gradlew :app:testDebugUnitTest`.

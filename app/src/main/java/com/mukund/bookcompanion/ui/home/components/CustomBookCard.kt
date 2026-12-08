@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.mukund.bookcompanion.R
 import com.mukund.bookcompanion.core.Constants.Companion.NO_VALUE
 import com.mukund.bookcompanion.design.BookCompanionBorders
+import com.mukund.bookcompanion.design.BookCompanionTiming
 import com.mukund.bookcompanion.design.BookCompanionSpacing
 import com.mukund.bookcompanion.domain.model.Book
 import com.mukund.bookcompanion.ui.components.StatusDot
@@ -53,11 +54,11 @@ fun CustomBookCardNew(
         visibleState = visibleState,
         enter = slideInHorizontally(
             initialOffsetX = { -it },
-            animationSpec = tween(durationMillis = 300, delayMillis = staggerDelay)
+            animationSpec = tween(durationMillis = BookCompanionTiming.medium.toInt(), delayMillis = staggerDelay)
         ),
         exit = slideOutHorizontally(
             targetOffsetX = { it },
-            animationSpec = tween(durationMillis = 300, delayMillis = staggerDelay)
+            animationSpec = tween(durationMillis = BookCompanionTiming.medium.toInt(), delayMillis = staggerDelay)
         )
     ) {
         // Single column so the hairline divider sits *below* the card. (Previously the divider
@@ -75,7 +76,7 @@ fun CustomBookCardNew(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 8.dp),
+                    .padding(bottom = BookCompanionSpacing.sm),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -120,7 +121,7 @@ fun CustomBookCardNew(
                 text = stringResource(R.string.overview_by_author, book.author.trim()),
                 style = AppType.authorSerifItalic,
                 color = bookColors.inkSoft,
-                modifier = Modifier.padding(bottom = 12.dp)
+                modifier = Modifier.padding(bottom = BookCompanionSpacing.md)
             )
 
             // ── Metadata line — year and pages if available ───────
@@ -172,7 +173,7 @@ fun PreviewCustomBookCard() {
             navigateTo = { bookId -> println("Navigating to $bookId") },
             index = 0,
             visibleState = visibleState,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(BookCompanionSpacing.lg)
         )
     }
 }

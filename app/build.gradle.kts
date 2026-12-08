@@ -39,7 +39,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (signingProps != null) signingConfigs.getByName("release") else null
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -93,9 +93,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
 
     // Room
-    implementation(libs.androidx.room.runtime)
-    ksp(libs.androidx.room.ksp)
     implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.ksp)
 
     // Material 3
     implementation(libs.androidx.material3)
@@ -105,7 +104,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
 
     // AboutLibraries
-    implementation(libs.aboutlibraries.core)
     implementation(libs.aboutlibraries.compose.m3)
     aboutLibraries {
         export {
@@ -118,9 +116,6 @@ dependencies {
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)
-
-    // Others
-    implementation(libs.androidx.activity.ktx)
 
     // Testing
     testImplementation(libs.junit)

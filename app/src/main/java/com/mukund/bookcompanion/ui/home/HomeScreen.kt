@@ -12,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -29,7 +30,7 @@ fun HomeScreen(
     navigateTo: (id: Int) -> Unit,
     settings: () -> Unit,
 ) {
-    var currentCategory by remember { mutableStateOf(BookCategory.All) }
+    var currentCategory by rememberSaveable { mutableStateOf(BookCategory.All) }
 
     val visibleStateAll     = remember { MutableTransitionState(false) }
     val visibleStateRead    = remember { MutableTransitionState(false) }

@@ -77,7 +77,6 @@ fun Overview(
                     books = viewModel.books,
                     onDeleteBook = { book: Book -> viewModel.deleteBook(book) },
                     onUpdateBook = { book: Book -> viewModel.updateBook(book) },
-                    onBackPress = backPress,
                 )
             }
         }

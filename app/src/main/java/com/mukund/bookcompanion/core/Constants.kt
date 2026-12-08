@@ -15,12 +15,7 @@ class Constants {
         //Arguments
         const val BOOK_ID = "bookId"
 
-        //Placeholders
-        const val BOOK_TITLE = "Type a book title..."
-        const val AUTHOR = "Type the author name..."
-        const val YEAR = "Type the year of publication..."
+        //Empty optional value
         const val NO_VALUE = ""
-        const val GENRE = "Enter the genre here"
-        const val ISBN = "Enter the ISBN here"
     }
 }

@@ -119,7 +119,7 @@ private fun BookCompanionColorScheme.toMaterialColorScheme(dark: Boolean): Color
         outlineVariant     = ruleSoft,
         error              = terracotta,
         onError            = paper,
-        errorContainer     = terracotta.copy(alpha = 0.12f),
+        errorContainer     = terracotta.copy(alpha = BookCompanionOpacity.faint),
         onErrorContainer   = terracotta,
     )
 }
@@ -129,7 +129,6 @@ private fun BookCompanionColorScheme.toMaterialColorScheme(dark: Boolean): Color
  * Uses 8dp base unit with 4dp half-step increments for flexibility.
  */
 object BookCompanionSpacing {
-    // Base unit
     val xs: Dp = 4.dp          // 4dp — extra small gaps, internal padding
     val sm: Dp = 8.dp          // 8dp — small gaps between elements
     val md: Dp = 12.dp         // 12dp — default gap
@@ -142,48 +141,13 @@ object BookCompanionSpacing {
 
     // Status indicator dot diameter (Unread/Reading/Read).
     val statusDot: Dp = 7.dp
-
-    // Padding presets (for cards, screens)
-    val paddingSmall: Dp = 12.dp
-    val paddingMedium: Dp = 16.dp
-    val paddingLarge: Dp = 24.dp
-    val paddingXLarge: Dp = 28.dp
-
-    // Margin presets
-    val marginSmall: Dp = 8.dp
-    val marginMedium: Dp = 12.dp
-    val marginLarge: Dp = 16.dp
-    val marginXLarge: Dp = 24.dp
-
-    // Vertical rhythm (for section spacing)
-    val verticalSmall: Dp = 12.dp
-    val verticalMedium: Dp = 16.dp
-    val verticalLarge: Dp = 24.dp
-    val verticalXLarge: Dp = 32.dp
-
-    // Component-specific
-    val buttonPaddingVertical: Dp = 10.dp
-    val buttonPaddingHorizontal: Dp = 16.dp
-    val chipPaddingVertical: Dp = 6.dp
-    val chipPaddingHorizontal: Dp = 12.dp
 }
 
 // ─── Corner Radius ──────────────────────────────────────────
-/**
- * Border radius scale for consistent shape language.
- */
 object BookCompanionRadius {
-    val small: Dp = 4.dp        // hairline curves on small elements
-    val medium: Dp = 8.dp       // default — most UI components
-    val large: Dp = 12.dp       // cards and larger surfaces
-    val xlarge: Dp = 20.dp      // bottom sheet, modals
+    val small: Dp = 4.dp        // small curves (sheet drag handle)
     val pill: Dp = 999.dp       // fully rounded buttons/badges
 }
-
-// ─── Elevation & Shadows ────────────────────────────────────
-// Intentionally omitted: the editorial design uses hairline borders (see BookCompanionBorders),
-// not drop shadows. The previous CSS-string "elevation" tokens were copied from a web prototype
-// and could never be consumed by Compose, so they were removed rather than left as dead code.
 
 // ─── Border Widths ──────────────────────────────────────────
 /**
@@ -192,29 +156,16 @@ object BookCompanionRadius {
 object BookCompanionBorders {
     val hairline: Dp = 0.5.dp   // default — most borders and dividers
     val emphasis: Dp = 1.dp     // stronger accent borders
-    val thick: Dp = 2.dp        // featured/highlighted borders (e.g., active filter)
 }
 
 // ─── Opacity ────────────────────────────────────────────────
-/**
- * Opacity scale for hierarchy and subtle states.
- */
 object BookCompanionOpacity {
-    val full: Float = 1.0f
-    val strong: Float = 0.87f
-    val medium: Float = 0.60f
-    val soft: Float = 0.38f
-    val faint: Float = 0.12f
-    val disabled: Float = 0.38f
+    val medium: Float = 0.60f   // secondary elements on a colored background
+    val faint: Float = 0.12f    // overlay tints
 }
 
 // ─── Animation Durations ────────────────────────────────────
-/**
- * Timing for transitions and micro-interactions.
- */
 object BookCompanionTiming {
-    val fast: Long = 200          // ms — quick micro-interactions (button hover, focus)
-    val medium: Long = 300        // ms — standard transitions (color change, fade)
-    val slow: Long = 400          // ms — deliberate animations (sheet slide, list expand)
-    val slower: Long = 500        // ms — emphasis animations (page transitions)
+    val medium: Long = 300      // ms — standard transitions (fade, list items)
+    val slow: Long = 400        // ms — deliberate animations (list reorder)
 }

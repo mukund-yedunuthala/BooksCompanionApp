@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import com.mukund.bookcompanion.design.BookCompanionBorders
 import com.mukund.bookcompanion.design.BookCompanionSpacing
 import com.mukund.bookcompanion.ui.home.BookCategory
 import com.mukund.bookcompanion.ui.theme.bookColors
@@ -30,7 +30,7 @@ fun StatusDot(
         modifier = modifier
             .size(size)
             .border(
-                width = 1.dp,
+                width = BookCompanionBorders.emphasis,
                 color = if (isUnread) unreadRingColor else Color.Transparent,
                 shape = CircleShape
             )

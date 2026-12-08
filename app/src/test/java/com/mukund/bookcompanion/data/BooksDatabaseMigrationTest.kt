@@ -1,6 +1,5 @@
 package com.mukund.bookcompanion.data
 
-import android.app.Application
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import com.mukund.bookcompanion.data.network.BooksDatabase

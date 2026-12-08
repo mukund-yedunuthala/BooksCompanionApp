@@ -32,7 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,11 +62,10 @@ fun OverviewContent(
     book: Book,
     books: List<Book> = emptyList(),
     onDeleteBook: (Book) -> Unit,
-    onBackPress: () -> Boolean,
     onUpdateBook: (Book) -> Unit,
 ) {
-    var showDeleteDialog by remember { mutableStateOf(false) }
-    var showEditSheet by remember { mutableStateOf(false) }
+    var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
+    var showEditSheet by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -92,20 +91,20 @@ fun OverviewContent(
             style = AppType.titleSerifLarge,
             color = bookColors.ink,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.padding(bottom = BookCompanionSpacing.sm)
         )
         Text(
             text = stringResource(R.string.overview_by_author, book.author.trim()),
             style = AppType.authorSerifItalicLarge,
             color = bookColors.inkSoft,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 24.dp)
+            modifier = Modifier.padding(bottom = BookCompanionSpacing.xl)
         )
 
         // ── Status badge ──────────────────────────────────────
         OverviewStatusBadge(
             status = book.status,
-            modifier = Modifier.padding(bottom = 24.dp)
+            modifier = Modifier.padding(bottom = BookCompanionSpacing.xl)
         )
 
         // ── Rating ────────────────────────────────────────────
@@ -148,7 +147,7 @@ fun OverviewContent(
         HorizontalDivider(
             color = bookColors.rule,
             thickness = BookCompanionBorders.hairline,
-            modifier = Modifier.padding(bottom = 4.dp)
+            modifier = Modifier.padding(bottom = BookCompanionSpacing.xs)
         )
 
         // ── Metadata rows ─────────────────────────────────────
@@ -196,7 +195,7 @@ fun OverviewContent(
         // ── Action buttons ────────────────────────────────────
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(BookCompanionSpacing.md)
         ) {
             // Edit
             Box(
@@ -210,7 +209,7 @@ fun OverviewContent(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(BookCompanionSpacing.sm)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.edit),
@@ -238,7 +237,7 @@ fun OverviewContent(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(BookCompanionSpacing.sm)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.delete),
@@ -278,8 +277,9 @@ fun OverviewContent(
                     TextButton(
                         onClick = {
                             showDeleteDialog = false
+                            // Stay on this screen: the detail flow turns into NotFound once the
+                            // row is gone, and leaving now would cancel the delete's coroutine.
                             onDeleteBook(book)
-                            onBackPress()
                         }
                     ) {
                         Text(
@@ -326,7 +326,7 @@ private fun OverviewStatusBadge(
     Row(
         modifier = modifier
             .border(width = BookCompanionBorders.hairline, color = borderColor)
-            .padding(horizontal = 16.dp, vertical = 7.dp),
+            .padding(horizontal = BookCompanionSpacing.lg, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
     ) {
@@ -383,7 +383,6 @@ fun PreviewOverview() {
     OverviewContent(
         book = book,
         onDeleteBook = {},
-        onBackPress = { false },
         modifier = Modifier,
         onUpdateBook = {}
     )

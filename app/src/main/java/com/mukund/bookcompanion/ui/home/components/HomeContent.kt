@@ -1,6 +1,7 @@
 package com.mukund.bookcompanion.ui.home.components
 
 import com.mukund.bookcompanion.design.BookCompanionSpacing
+import com.mukund.bookcompanion.design.BookCompanionTiming
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -38,11 +39,9 @@ fun HomeContent(
     modifier: Modifier,
 ) {
     val filtered = remember(books, currentCategory) {
-        books.filter {
-            when (currentCategory.statusLabel) {
-                null -> true
-                else -> it.status == currentCategory.statusLabel
-            }
+        books.filter { book ->
+            currentCategory == BookCategory.All ||
+                BookCategory.statusOf(book.status) == currentCategory
         }
     }
 
@@ -67,7 +66,7 @@ fun HomeContent(
                 key = { _, book -> book.id }
             ) { index, book ->
                 val itemModifier = Modifier.animateItem(
-                    fadeInSpec = null, fadeOutSpec = null, placementSpec = tween(400)
+                    fadeInSpec = null, fadeOutSpec = null, placementSpec = tween(BookCompanionTiming.slow.toInt())
                 )
                 CustomBookCardNew(
                     book = book,

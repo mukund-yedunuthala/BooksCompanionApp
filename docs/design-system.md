@@ -56,7 +56,7 @@ val colors = LocalBookCompanionColors.current
 // e.g.: colors.paper, colors.ink, colors.terracotta
 ```
 
-**Shorthand:** `ui/theme/Color.kt` exposes a `bookColors` property that calls `LocalBookCompanionColors.current`. Screens use `bookColors.paper` directly.
+**Shorthand:** `ui/theme/Theme.kt` exposes a `bookColors` property that calls `LocalBookCompanionColors.current`. Screens use `bookColors.paper` directly.
 
 ### Rules
 - Always use semantic tokens (`ink`, `paper`, `rule`) — not raw hex.
@@ -110,8 +110,10 @@ Text(text = "My Books", style = AppType.displaySerif, color = bookColors.ink)
 | `lg` | 16dp | Larger gaps, list item padding |
 | `xl` | 24dp | Section separators |
 | `xxl` | 32dp | Major section padding |
+| `gutter` | 28dp | Standard horizontal page inset for every screen, header and card |
+| `statusDot` | 7dp | Diameter of the status indicator dot (Unread/Reading/Read) |
 
-Padding and margin presets (`paddingSmall` → `paddingXLarge`, `marginSmall` → `marginXLarge`) cover common use cases. Use these before reaching for hardcoded `dp` values.
+Use these instead of hardcoded `dp` values.
 
 ---
 
@@ -119,10 +121,7 @@ Padding and margin presets (`paddingSmall` → `paddingXLarge`, `marginSmall` �
 
 | Token | Value | Use |
 |---|---|---|
-| `small` | 4dp | Small interactive elements |
-| `medium` | 8dp | Default — most components |
-| `large` | 12dp | Cards, larger surfaces |
-| `xlarge` | 20dp | Bottom sheets, modals |
+| `small` | 4dp | Small curves (sheet drag handle) |
 | `pill` | 999dp | Fully rounded buttons, chips |
 
 ---
@@ -133,7 +132,6 @@ Padding and margin presets (`paddingSmall` → `paddingXLarge`, `marginSmall` �
 |---|---|---|
 | `hairline` | 0.5dp | Default dividers (most `HorizontalDivider` calls) |
 | `emphasis` | 1dp | Accent borders |
-| `thick` | 2dp | Active/highlighted states |
 
 ---
 
@@ -141,10 +139,7 @@ Padding and margin presets (`paddingSmall` → `paddingXLarge`, `marginSmall` �
 
 | Token | Value | Use |
 |---|---|---|
-| `full` | 1.0 | Normal |
-| `strong` | 0.87 | Primary text on colored backgrounds |
-| `medium` | 0.60 | Secondary elements |
-| `soft` | 0.38 | Disabled / placeholder (same as M3 disabled alpha) |
+| `medium` | 0.60 | Secondary elements on a colored background |
 | `faint` | 0.12 | Overlay tints |
 
 ---
@@ -153,10 +148,8 @@ Padding and margin presets (`paddingSmall` → `paddingXLarge`, `marginSmall` �
 
 | Token | Value | Use |
 |---|---|---|
-| `fast` | 200ms | Micro-interactions (button press, focus) |
-| `medium` | 300ms | Standard transitions |
-| `slow` | 400ms | Deliberate animations (sheet slide) |
-| `slower` | 500ms | Emphasis / page transitions |
+| `medium` | 300ms | Standard transitions (fade, list items) |
+| `slow` | 400ms | Deliberate animations (list reorder) |
 
 Screen-to-screen nav transitions are defined separately in `navigation/AnimationDefaults.kt`
 and wired once as `NavHost`-level defaults in `NavGraph` — do not re-declare transitions
