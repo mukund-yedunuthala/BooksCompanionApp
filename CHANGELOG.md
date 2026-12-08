@@ -1,5 +1,16 @@
 # Changelog
 
+### [1.0.5](https://github.com/mukund-yedunuthala/BooksCompanionApp/compare/1.0.4...1.0.5) (2026-12-08)
+
+#### Fixes
+
+* **editor:** guard saves and share the duplicate rule
+([c9498da](https://github.com/mukund-yedunuthala/BooksCompanionApp/commit/c9498dab8b20e03b810f90e977b597486bf7149c))
+* **ui:** resolve lint errors
+([348128f](https://github.com/mukund-yedunuthala/BooksCompanionApp/commit/348128f4ecc19607a27758c443476d5f358deb7b))
+* harden backup restore and remove dead code
+([2170f7b](https://github.com/mukund-yedunuthala/BooksCompanionApp/commit/2170f7bd5b12b8b8c7a56e3b6d03411f2201b8af))
+
 ### [1.0.4](https://github.com/mukund-yedunuthala/BooksCompanionApp/compare/1.0.3...1.0.4) (2026-11-04)
 
 #### Fixes
