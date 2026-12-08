@@ -1,7 +1,7 @@
 [versions]
 agp = "9.3.3"
 kotlin = "2.4.21"
-ksp = "2.3.6"
+ksp = "2.3.15"
 hiltAndroid = "2.60.1"
 aboutLibraries = "15.3.0"
 hiltLifecycleViewModelCompose = "1.4.0"
@@ -15,8 +15,9 @@ activityKtxVersion = "1.13.0"
 navigationVersion = "2.10.2"
 junit = "4.13.2"
 coroutinesTest = "1.11.0"
-mockk = "1.14.11"
-robolectric = "4.17"
+mockk = "1.14.13"
+robolectric = "4.18.1"
+byteBuddy = "1.18.17"
 
 [libraries]
 # AboutLibraries
@@ -47,6 +48,8 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutinesTest" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+byte-buddy = { group = "net.bytebuddy", name = "byte-buddy", version.ref = "byteBuddy" }
+byte-buddy-agent = { group = "net.bytebuddy", name = "byte-buddy-agent", version.ref = "byteBuddy" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

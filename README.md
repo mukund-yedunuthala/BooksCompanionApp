@@ -28,7 +28,7 @@ Book Companion is a local Android app for keeping track of your reading library.
 
 ## Build from source
 
-Requires Android Studio with JDK 17 and an Android device or emulator running Android 12 (API 31) or newer.
+Requires Android Studio with JDK 27 and an Android device or emulator running Android 12 (API 31) or newer.
 
 ```bash
 ./gradlew assembleDebug
