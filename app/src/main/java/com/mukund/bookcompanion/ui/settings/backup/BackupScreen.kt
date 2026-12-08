@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -47,6 +48,7 @@ fun Backup_Screen(
     backPress: () -> Boolean
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val resolver = context.contentResolver
     val scope = rememberCoroutineScope()
 
@@ -73,11 +75,11 @@ fun Backup_Screen(
                         }
                         val message = when (result) {
                             ExportResult.Success ->
-                                context.getString(R.string.backup_export_success)
+                                resources.getString(R.string.backup_export_success)
                             ExportResult.NoOutputStream, ExportResult.Failure ->
-                                context.getString(R.string.backup_export_error)
+                                resources.getString(R.string.backup_export_error)
                             ExportResult.FileTooLarge ->
-                                context.getString(R.string.backup_export_error_too_large)
+                                resources.getString(R.string.backup_export_error_too_large)
                         }
                         withContext(Dispatchers.Main) {
                             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
@@ -161,15 +163,15 @@ fun Backup_Screen(
                             }
                             val message = when (result) {
                                 is ImportResult.Success ->
-                                    context.getString(R.string.backup_import_success, result.count)
+                                    resources.getString(R.string.backup_import_success, result.count)
                                 ImportResult.EmptyStream, ImportResult.IoFailure ->
-                                    context.getString(R.string.backup_import_error_unreadable)
+                                    resources.getString(R.string.backup_import_error_unreadable)
                                 ImportResult.FileTooLarge ->
-                                    context.getString(R.string.backup_import_error_too_large)
+                                    resources.getString(R.string.backup_import_error_too_large)
                                 ImportResult.Malformed ->
-                                    context.getString(R.string.backup_import_error_invalid)
+                                    resources.getString(R.string.backup_import_error_invalid)
                                 ImportResult.RestoreFailed ->
-                                    context.getString(R.string.backup_import_error_restore)
+                                    resources.getString(R.string.backup_import_error_restore)
                             }
                             withContext(Dispatchers.Main) {
                                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
